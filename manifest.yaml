@@ -1,0 +1,37 @@
+version: 0.1.0
+type: plugin
+author: socialtap
+name: socialtap
+label:
+  en_US: SocialTap
+description:
+  en_US: Public profiles, posts, comments and transcripts from TikTok, Instagram, YouTube, X, Reddit and other platforms. Send a link, a handle or a search and get live data back in one schema.
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/socialtap.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.6.0
+created_at: 2026-12-07T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/SocialTapDev/dify-plugin-socialtap
+contact: support@socialtap.dev
+network:
+  domains:
+    - socialtap.dev
+verified: false
+tags:
+  - social
+  - search

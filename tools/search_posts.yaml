@@ -1,0 +1,80 @@
+identity:
+  name: search_posts
+  author: socialtap
+  label:
+    en_US: Search posts
+description:
+  human:
+    en_US: "Public posts that match a search, one page per call."
+  llm: "Search a platform for public posts that match words, one page per call. For the next page, call again with cursor set to page.next_cursor from the last result."
+parameters:
+  - name: platform
+    type: select
+    required: true
+    label:
+      en_US: Platform
+    human_description:
+      en_US: "The platform to search."
+    llm_description: "The platform to search."
+    form: llm
+    options:
+      - value: tiktok
+        label:
+          en_US: TikTok
+      - value: instagram
+        label:
+          en_US: Instagram
+      - value: facebook
+        label:
+          en_US: Facebook
+      - value: youtube
+        label:
+          en_US: YouTube
+      - value: reddit
+        label:
+          en_US: Reddit
+      - value: threads
+        label:
+          en_US: Threads
+      - value: bluesky
+        label:
+          en_US: Bluesky
+      - value: cosmos
+        label:
+          en_US: Cosmos
+      - value: hackernews
+        label:
+          en_US: "Hacker News"
+      - value: linkedin
+        label:
+          en_US: LinkedIn
+      - value: pinterest
+        label:
+          en_US: Pinterest
+      - value: rumble
+        label:
+          en_US: Rumble
+      - value: x
+        label:
+          en_US: "X (Twitter)"
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Search
+    human_description:
+      en_US: "The words to search for."
+    llm_description: "The words to search for."
+    form: llm
+  - name: cursor
+    type: string
+    required: false
+    label:
+      en_US: Cursor
+    human_description:
+      en_US: "page.next_cursor from the previous result, for the next page. Leave empty for the first page."
+    llm_description: "page.next_cursor from the previous result, for the next page. Leave empty for the first page."
+    form: llm
+extra:
+  python:
+    source: tools/search_posts.py

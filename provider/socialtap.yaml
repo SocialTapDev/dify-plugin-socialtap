@@ -1,0 +1,33 @@
+identity:
+  author: socialtap
+  name: socialtap
+  label:
+    en_US: SocialTap
+  description:
+    en_US: Public profiles, posts, comments and transcripts from TikTok, Instagram, YouTube, X, Reddit and other platforms, from a link, a handle or a search.
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+    - social
+    - search
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: SocialTap API key
+    placeholder:
+      en_US: st_live_...
+    help:
+      en_US: Sign up to get an API key
+    url: https://socialtap.dev/signup/?ref=oss-dify-plugins
+tools:
+  - tools/get_profile.yaml
+  - tools/list_posts.yaml
+  - tools/get_post.yaml
+  - tools/list_comments.yaml
+  - tools/get_transcript.yaml
+  - tools/search_posts.yaml
+extra:
+  python:
+    source: provider/socialtap.py

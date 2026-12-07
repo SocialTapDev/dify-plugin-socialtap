@@ -1,0 +1,119 @@
+identity:
+  name: get_profile
+  author: socialtap
+  label:
+    en_US: Get profile
+description:
+  human:
+    en_US: "A public profile (an account, channel, page or artist) from its handle or link: name, bio, counts and links."
+  llm: "Get a public profile (an account, channel, page or artist) from its handle, profile link or ID. Fields the platform doesn't show are null."
+parameters:
+  - name: platform
+    type: select
+    required: true
+    label:
+      en_US: Platform
+    human_description:
+      en_US: "The platform the profile is on."
+    llm_description: "The platform the profile is on."
+    form: llm
+    options:
+      - value: tiktok
+        label:
+          en_US: TikTok
+      - value: instagram
+        label:
+          en_US: Instagram
+      - value: facebook
+        label:
+          en_US: Facebook
+      - value: youtube
+        label:
+          en_US: YouTube
+      - value: reddit
+        label:
+          en_US: Reddit
+      - value: threads
+        label:
+          en_US: Threads
+      - value: applemusic
+        label:
+          en_US: "Apple Music"
+      - value: bluesky
+        label:
+          en_US: Bluesky
+      - value: cosmos
+        label:
+          en_US: Cosmos
+      - value: github
+        label:
+          en_US: GitHub
+      - value: google
+        label:
+          en_US: Google
+      - value: googlemaps
+        label:
+          en_US: "Google Maps"
+      - value: hackernews
+        label:
+          en_US: "Hacker News"
+      - value: komi
+        label:
+          en_US: Komi
+      - value: kwai
+        label:
+          en_US: Kwai
+      - value: linkedin
+        label:
+          en_US: LinkedIn
+      - value: linkme
+        label:
+          en_US: Linkme
+      - value: linktree
+        label:
+          en_US: Linktree
+      - value: linkbio
+        label:
+          en_US: Lnk.Bio
+      - value: pillar
+        label:
+          en_US: Pillar
+      - value: pinterest
+        label:
+          en_US: Pinterest
+      - value: rumble
+        label:
+          en_US: Rumble
+      - value: snapchat
+        label:
+          en_US: Snapchat
+      - value: soundcloud
+        label:
+          en_US: SoundCloud
+      - value: spotify
+        label:
+          en_US: Spotify
+      - value: telegram
+        label:
+          en_US: Telegram
+      - value: truthsocial
+        label:
+          en_US: "Truth Social"
+      - value: twitch
+        label:
+          en_US: Twitch
+      - value: x
+        label:
+          en_US: "X (Twitter)"
+  - name: handle
+    type: string
+    required: true
+    label:
+      en_US: Handle or link
+    human_description:
+      en_US: "A username (with or without the @) or a profile link."
+    llm_description: "A username (with or without the @) or a profile link."
+    form: llm
+extra:
+  python:
+    source: tools/get_profile.py
